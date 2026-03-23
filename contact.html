@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Crop Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        .contact-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 50px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            color: #2E7D32;
+        }
+
+        .contact-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+
+        .contact-info, .contact-form {
+            width: 48%;
+        }
+
+        .contact-info p {
+            font-size: 16px;
+            line-height: 28px;
+        }
+
+        .contact-form input, 
+        .contact-form textarea {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        .contact-form button {
+            background-color: #2E7D32;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .contact-form button:hover {
+            background-color: #1b5e20;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="contact-container">
+        <h2>Contact Us</h2>
+
+        <div class="contact-section">
+
+            <!-- Contact Information -->
+            <div class="contact-info">
+                <h3>📞 Reach Us</h3>
+                <p><strong>Phone:</strong> +91 9876543210</p>
+                <p><strong>Email:</strong> support@cropmanagement.com</p>
+                <p><strong>Address:</strong> MIET College, Meerut, Uttar Pradesh</p>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="contact-form">
+                <h3>✉️ Send a Message</h3>
+                 <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea rows="5" placeholder="Your Message" required></textarea>
+                    <button type="submit">Send Message</button>
+                    <div>
+                    <a href="farm.html"class="btn">Back</a>
+                    </div>
+                    <div>
+                    <a href="feedback.html"class="btn">Feedback</a>
+                    </div>
+
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

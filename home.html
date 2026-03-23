@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crop Management System</title>
+  <style>
+    /* Basic reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: "Segoe UI", Roboto, Arial, sans-serif; color: #222; line-height: 1.4; background:#fff; }
+
+    /* Top bar / header */
+    .topbar { display:flex; align-items:center; justify-content:space-between; padding:18px 28px; border-bottom: 6px solid #f0f0f0; }
+    .brand { display:flex; align-items:center; gap:18px; }
+    .brand .logo { background:#0f9d74; color:#fff; font-weight:700; padding:10px 18px; border-radius:4px; font-size:20px; letter-spacing:1px; }
+    nav { display:flex; gap:18px; align-items:center; font-size:14px; color:#444; }
+    nav a { text-decoration:none; color:inherit; padding:6px 8px; }
+    .cart { background:#0f9d74; color:white; padding:8px 14px; border-radius:20px; font-weight:600; }
+
+    /* My account dropdown */
+    .account { position:relative; }
+    .account .trigger { cursor:pointer; padding:6px 8px; display:inline-block; }
+    .dropdown { position:absolute; top:calc(100% + 6px); right:0; background:#fff; border:1px solid #e2e2e2; box-shadow:0 6px 18px rgba(0,0,0,0.08); width:180px; display:none; z-index:10; border-radius:4px; }
+    .dropdown a { display:block; padding:10px 14px; color:#333; text-decoration:none; border-bottom:1px solid #f2f2f2; }
+    .dropdown a:last-child { border-bottom:0; }
+    .account:hover .dropdown { display:block; } /* simple hover dropdown */
+
+    /* icons row */
+    .icons-row { display:flex; gap:26px; justify-content:center; padding:18px 10px; background:#fafafa; border-bottom:1px solid #eee; }
+    .icons-row .icon { width:64px; height:64px; background:#f4f4f4; border-radius:8px; display:flex; align-items:center; justify-content:center; opacity:0.95; }
+
+    /* Hero section */
+    .container { max-width:1100px; margin:36px auto; padding:0 18px; }
+    .hero { display:grid; grid-template-columns: 1fr 1fr; gap:28px; align-items:start; }
+    .hero .photo { width:100%; border: 6px solid #fff; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+    .hero img { width:100%; height:auto; display:block; border-radius:3px; }
+
+    /* Right column text styling */
+    .content h3 { color:#444; margin-bottom:8px; font-size:18px; }
+    .muted { color:#666; font-size:15px; }
+    .section { margin-bottom:18px; }
+    .checklist { margin-top:6px; display:flex; flex-direction:column; gap:10px; }
+    .check { display:flex; gap:12px; align-items:flex-start; }
+    .check .tick { width:18px; height:18px; border-radius:50%; background:#0f9d74; display:inline-flex; align-items:center; justify-content:center; color:white; font-size:12px; margin-top:4px; }
+    .check p { margin:0; color:#444; font-size:15px; }
+
+    /* floating up arrow */
+    .to-top { position:fixed; right:22px; bottom:22px; width:54px; height:54px; border-radius:50%; background:#0f9d74; display:flex; align-items:center; justify-content:center; color:#fff; box-shadow:0 10px 22px rgba(0,0,0,0.14); cursor:pointer; text-decoration:none; }
+
+    /* responsive */
+    @media (max-width:880px) {
+      .hero { grid-template-columns: 1fr; }
+      nav { display:none; } /* compact: hide full nav */
+      .icons-row { gap:12px; padding:12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">Crop Management System</div>
+      <div style="color:#666; font-size:13px;">Farmer's marketplace</div>
+    </div>
+
+    <nav>
+      <a href="#">HOME</a>
+      <a href="#">FARMER'S KIT ▾</a>
+      <a href="#">FARMER'S MARKET ▾</a>
+      <a href="#">CONTACT</a>
+      <!-- account with dropdown -->
+      <div class="account" style="margin-left:10px;">
+        <span class="trigger">MY ACCOUNT ▾</span>
+        <div class="dropdown" aria-label="My account options">
+          <a href="#">As Customer</a>
+          <a href="#">As Farmer</a>
+          <a href="#">As Worker</a>
+        </div>
+      </div>
+
+     <div class="dropdown">
+        <a class="dropbtn">FARMER'S MARKET ▾</a>
+        <div class="dropdown-content">
+            <a href="#">Vegetables</a>
+            <a href="#">Fruits</a>
+            <a href="#">Grains</a>
+        </div>
+     </div>
+      <a class="cart" href="#" aria-label="Cart (0)">CART (0)</a>
+    </nav>
+  </header>
+
+  <!-- small icon row -->
+  <div class="icons-row">
+    <div class="icon" title="trust"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#eaeaea"/></svg></div>
+    <div class="icon" title="worker"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#eaeaea"/></svg></div>
+    <div class="icon" title="tractor"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#eaeaea"/></svg></div>
+    <div class="icon" title="produce"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#eaeaea"/></svg></div>
+    <div class="icon" title="livestock"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="4" fill="#eaeaea"/></svg></div>
+  </div>
+
+  <!-- content container -->
+  <main class="container">
+    <section class="hero">
+      <!-- left: photo -->
+      <div>
+        <!-- Replace the src with your photo path or URL.
+             Example local: src="images/market.jpg"
+             Example remote: src="https://example.com/market.jpg" -->
+             <img class="photo" src="httpsvia.placeholder.com640x420.pngtext=Market+Photo.jpeg.jpg" alt="Fresh vegetables and market produce">
+
+      </div>
+
+      <!-- right: mission/vision + bullets -->
+      <div class="content">
+        <div class="section">
+          <h3>Mission :</h3>
+          <p class="muted">To provide technology and services to farmers, merchants, and farm labourers to help them expand their business and provide them with a wider market. And to improve the present farming processes and to provide knowledge about recent agricultural issues.</p>
+        </div>
+
+        <div class="section">
+          <h3>Vision :</h3>
+          <p class="muted">To provide a helping hand to the farmers and farm labourers in improving their lives through the medium of technology, thereby, improving the Agricultural Sector in the Indian Economy.</p>
+        </div>
+
+        <div class="section checklist" aria-label="Key points">
+          <div class="check"><div class="tick">✓</div><p><strong>'Crop Management System'</strong> is a model farmer management website application.</p></div>
+          <div class="check"><div class="tick">✓</div><p><strong>'Crop Management System'</strong> provides a concept of virtual agricultural trade to its users.</p></div>
+          <div class="check"><div class="tick">✓</div><p>It helps wholesalers and retailers in buying produce from a larger number of farmers.</p></div>
+          <div style="text-align: center;">
+          <a href="login.html">Click Here to Login</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- floating to-top -->
+  <a class="to-top" href="#" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">↑</a>
+
+  <!-- small script: nothing required for dropdown on hover; but we add simple keyboard focus support -->
+  <script>
+    // allow showing dropdown on focus for accessibility
+    document.querySelectorAll('.account .trigger').forEach(function(el){
+      el.addEventListener('focus', function(){ this.parentElement.classList.add('focused'); });
+      el.addEventListener('blur', function(){ this.parentElement.classList.remove('focused'); });
+    });
+  </script>
+</body>
+</html>

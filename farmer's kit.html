@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Farmer's Kit - Crop Management System</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f5f5f5;
+    }
+
+    /* Header */
+    .header {
+        background: #0d8a45;
+        padding: 20px;
+        text-align: center;
+        color: white;
+        font-size: 28px;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    /* Container */
+    .container {
+        width: 90%;
+        margin: auto;
+        padding: 25px 0;
+    }
+
+    /* Grid Cards */
+    .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 20px;
+    }
+
+    .card {
+        background: white;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0px 4px 12px rgba(0,0,0,0.1);
+        text-align: center;
+    }
+
+    .card img {
+        width: 100%;
+        height: 180px;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    .card h3 {
+        margin-top: 12px;
+        color: #0d8a45;
+    }
+
+    .card p {
+        font-size: 15px;
+        color: #555;
+    }
+
+    .btn {
+        display: inline-block;
+        margin-top: 10px;
+        padding: 10px 20px;
+        background: #0d8a45;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-size: 14px;
+    }
+
+    .btn:hover {
+        background: #0a6e38;
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">FARMER'S KIT</div>
+
+<div class="container">
+
+    <h2>Available Farming Essentials</h2>
+    <p>All essential products required by farmers are listed below.</p>
+
+    <div class="grid">
+
+        <!-- Fertilizers -->
+        <div class="card">
+            <img src="httpsi.ibb.coyf1nTxRfertilizer.jpg.jpeg" alt="Fertilizer">
+            <h3>Fertilizers</h3>
+            <p>Chemical and organic fertilizers for crop growth enhancement.</p>
+            <details id="desc1">
+            <summary>View more</summary>
+            <p>
+               Fertilizers are essential substances added to soil or plants to supply the nutrients required for healthy crop growth. They help improve soil fertility, boost plant development, increase yield, and ensure the overall quality of agricultural produce. Fertilizers can be natural (organic) or manufactured (chemical/inorganic), and farmers choose them based on the crop type, soil condition, and nutrient needs.
+
+Types of fertilizers commonly used in crops:
+
+1. Nitrogen Fertilizers (N)
+These fertilizers help plants grow rapidly, develop lush green leaves, and increase protein content. Urea, ammonium sulfate, and ammonium nitrate are widely used for cereals like wheat, rice, and maize.
+2. Phosphorus Fertilizers (P)
+Phosphorus is essential for strong root development and early plant growth. It improves flowering and seed formation. Common examples include DAP (Di-Ammonium Phosphate) and SSP (Single Super Phosphate).
+3. Potassium Fertilizers (K)
+Potassium strengthens plant immunity, improves water regulation, and enhances fruit quality. Muriate of Potash (MOP) and Sulfate of Potash (SOP) are popular potassium sources.
+4. Micronutrient Fertilizers
+Crops also need small quantities of minerals like zinc, iron, boron, and magnesium. These are applied when soil tests show deficiencies and help prevent slow growth or yellowing of leaves.
+5. Organic Fertilizers
+These include compost, cow dung manure, green manure, poultry litter, and biofertilizers. They improve soil structure, increase microbial activity, and are environmentally friendly.
+            </p>
+        </details>
+        </div>
+
+        <!-- Fodders -->
+        <div class="card">
+            <img src="httpsi.ibb.coTMS8QZDfodder.jpg.jpeg" alt="Fodder">
+            <h3>Fodders</h3>
+            <p>High-quality feed for livestock and dairy animals.</p>
+            <details id="desc2">
+            <summary>View more</summary>
+            <p>
+                Fodder refers to crops grown specifically to feed livestock such as cows, buffaloes, goats, and sheep. These crops provide essential nutrients like proteins, fiber, vitamins, and minerals that help animals maintain good health, produce more milk, and support strong growth. Fodder crops are an important part of sustainable farming because they make efficient use of land and provide a regular supply of nutritious feed throughout the year.
+
+Types of Fodder Crops:
+
+1. Green Fodder
+These are fresh and juicy plants fed directly to animals. They improve digestion and increase milk production. Examples include
+Maize fodder
+Sorghum (Jowar)
+Napier grass
+Berseem
+Lucerne (Alfalfa)
+2. Dry Fodder
+Dry plant materials like straw, hay, and stover. These are rich in fiber and help maintain rumen health. Examples include
+Wheat straw
+Paddy straw
+Groundnut haulms
+Hay from grasses and legumes
+            </p>
+        </div>
+
+        <!-- Machinery -->
+        <div class="card">
+            <img src="httpsi.ibb.coBNqMrfqmachinery.jpg.jpeg" alt="Machinery">
+            <h3>Machinery & Equipment</h3>
+            <p>Tractors, seeders, sprayers, irrigation tools and more.</p>
+            <details id="desc3">
+            <summary>View more</summary>
+            <p>
+                Modern agriculture uses a wide range of machinery and equipment to make farming faster, easier, and more efficient. These machines help farmers reduce manual labor, improve accuracy, save time, and increase crop yield. Each stage of farming—land preparation, sowing, irrigation, plant protection, and harvesting—uses specific tools and machines.
+1. Land Preparation Machinery
+1. Tractors
+The backbone of modern farming. Tractors power various implements and are used for ploughing, tilling, leveling, and transporting materials.
+2. Ploughs (Disc Plough, Mouldboard Plough)
+Used to break and turn the soil, remove weeds, and prepare the field for sowing.
+3. Rotavator / Rotary Tiller
+Crushes soil clods and makes the field fine and smooth, ideal for seedbed preparation.
+4. Levelers / Laser Land Levelers
+Create a flat and even field, improving irrigation efficiency and saving water.
+            </p>
+        </div>
+
+        <!-- Compost -->
+        <div class="card">
+            <img src="httpsi.ibb.co7Wpt0z2compost.jpg.jpeg" alt="Compost">
+            <h3>Compost</h3>
+            <p>Organic compost for soil fertility and plant nourishment.</p>
+            <details id="desc4">
+            <summary>View more</summary>
+            <p>
+                Compost is a nutrient-rich organic material formed by the natural decomposition of plant and animal waste. It is widely used in agriculture to improve soil health and boost crop growth. Compost is made by collecting biodegradable materials such as kitchen scraps, dry leaves, crop residues, cow dung, and grass clippings, which break down over time due to the action of microorganisms.
+ Compost Is Important:
+1. Improves Soil Fertility
+Compost provides essential nutrients like nitrogen, phosphorus, and potassium in a slow-release form, supporting steady plant growth.
+2. Enhances Soil Structure
+It makes soil loose, well-aerated, and capable of holding more water—helping plant roots grow deeper and stronger.
+            </p>
+            </div>
+
+        <!-- Bio-fertilizers -->
+        <div class="card">
+            <img src="httpsi.ibb.co8Mst6dnbiofertilizer.jpg.jpeg" alt="Biofertilizers">
+            <h3>Biofertilizers</h3>
+            <p>Eco-friendly products that promote plant growth naturally.</p>
+            <details id="desc5">
+            <summary>View more</summary>
+            <p>
+                Biofertilizers are natural fertilizers that contain living microorganisms which help plants grow by increasing the availability of essential nutrients in the soil. Unlike chemical fertilizers, biofertilizers do not harm the environment. Instead, they improve soil fertility, promote healthier crops, and support sustainable agriculture.
+These beneficial microorganisms live in the soil or around plant roots and help convert unavailable nutrients into forms that plants can easily absorb.
+Types of Biofertilizers
+1. Rhizobium
+Used mainly for legume crops like peas, beans, and lentils. Rhizobium bacteria fix atmospheric nitrogen into the soil, helping plants grow without additional nitrogen fertilizers.
+2. Azotobacter & Azospirillum
+Free-living nitrogen-fixing bacteria used for crops such as wheat, maize, and vegetables. They improve seed germination and increase yield.
+3. Blue-Green Algae (BGA)
+These organisms fix nitrogen naturally and are especially useful for paddy (rice) fields.
+4. Mycorrhiza
+Fungi that form a relationship with plant roots, helping them absorb water and nutrients like phosphorus more efficiently.
+            </p>
+        </div>
+
+        <!-- Seeds -->
+        <div class="card">
+            <img src="httpsi.ibb.coBKVCS5Pseeds.jpg.jpeg"alt="Seeds">
+              <h3>Seeds</h3>
+            <p>High-quality vegetable, crop, and fruit seeds.</p>
+           <details id="desc6">
+            <summary>View more</summary>
+            <p>
+               Seeds are the starting point of every crop and are considered the most important input in agriculture. A good-quality seed ensures healthy germination, strong plant growth, and high yield. Seeds carry the genetic information of the plant and determine important characteristics such as productivity, disease resistance, size of the produce, and adaptability to different climates.
+Types of Seeds Used in Farming:
+1. Open-Pollinated Seeds (OP Seeds)
+These seeds are produced through natural pollination (wind, insects, or self-pollination). Farmers can save these seeds from one season to the next. They are commonly used for crops like pulses, oilseeds, and vegetables.
+2. Hybrid Seeds (F1 Seeds)
+Hybrid seeds are created by crossing two genetically different parent plants. They offer higher yield, uniform growth, and better resistance to pests and diseases. These are widely used in crops like maize, rice, vegetables, and cotton.
+3. Certified Seeds
+These are high-quality seeds tested and approved by government seed certification agencies. They ensure purity, good germination rate, and freedom from diseases.
+4. Treated Seeds
+Seeds coated with fungicides, insecticides, or nutrients to protect them from soil-borne diseases and pests during early growth stages.
+            </p>
+        </div>
+    </body>
+    </html>

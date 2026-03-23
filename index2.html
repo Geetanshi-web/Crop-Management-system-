@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Management System</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: #e8ffe8;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 { text-align: center; }
+        .container {
+            width: 50%;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 5px 0;
+            font-size: 16px;
+        }
+        table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+        table, th, td {
+            border: 1px solid gray;
+        }
+        th, td {
+            padding: 10px;
+            text-align: center;
+        }
+        button {
+            cursor: pointer;
+            border: none;
+            background: green;
+            color: white;
+        }
+        .edit-btn { background: orange; }
+        .delete-btn { background: red; }
+    </style>
+</head>
+<body>
+
+<h1>Crop Management System</h1>
+
+<div class="container">
+    <h2>Add Crop</h2>
+
+    <input type="text" id="cropName" placeholder="Enter Crop Name">
+    <input type="text" id="season" placeholder="Enter Crop Season">
+    <input type="number" id="quantity" placeholder="Enter Quantity (kg)">
+    
+    <button onclick="addCrop()">Add Crop</button>
+    <a href="farm.html"class="btn">Back</a>
+
+    <h2>Crop List</h2>
+    <table id="cropTable">
+        <tr>
+            <th>ID</th>
+            <th>Crop Name</th>
+            <th>Season</th>
+            <th>Quantity</th>
+            <th>Action</th>
+        </tr>
+    </table>
+</div>
+
+<script>
+    // Load crops from LocalStorage on opening page
+    window.onload = function () {
+        showCrops();
+    };
+
+    function getCrops() {
+        let crops = localStorage.getItem("crops");
+        return crops ? JSON.parse(crops) : [];
+    }
+
+    function saveCrops(crops) {
+        localStorage.setItem("crops", JSON.stringify(crops));
+    }
+
+    function addCrop() {
+        let name = document.getElementById("cropName").value;
+        let season = document.getElementById("season").value;
+        let quantity = document.getElementById("quantity").value;
+
+        if (name === "" || season === "" || quantity === "") {
+            alert("Please fill all fields!");
+            return;
+        }
+
+        let crops = getCrops();
+        crops.push({
+            id: Date.now(),
+            name: name,
+            season: season,
+            quantity: quantity
+        });
+
+        saveCrops(crops);
+        showCrops();
+
+        document.getElementById("cropName").value = "";
+        document.getElementById("season").value = "";
+        document.getElementById("quantity").value = "";
+    }
+
+    function showCrops() {
+        let crops = getCrops();
+        let table = document.getElementById("cropTable");
+
+        table.innerHTML = `
+            <tr>
+                <th>ID</th>
+                <th>Crop Name</th>
+                <th>Season</th>
+                <th>Quantity</th>
+                <th>Action</th>
+            </tr>
+        `;
+
+        crops.forEach(crop => {
+            table.innerHTML += `
+                <tr>
+                    <td>${crop.id}</td>
+                    <td>${crop.name}</td>
+                    <td>${crop.season}</td>
+                    <td>${crop.quantity}</td>
+                    <td>
+                        <button class="edit-btn" onclick="editCrop(${crop.id})">Edit</button>
+                        <button class="delete-btn" onclick="deleteCrop(${crop.id})">Delete</button>
+                    </td>
+                </tr>
+            `;
+        });
+    }
+
+    function deleteCrop(id) {
+        let crops = getCrops().filter(c => c.id !== id);
+        saveCrops(crops);
+        showCrops();
+    }
+
+    function editCrop(id) {
+        let crops = getCrops();
+        let crop = crops.find(c => c.id === id);
+
+        let name = prompt("Enter Crop Name", crop.name);
+        let season = prompt("Enter Season", crop.season);
+        let quantity = prompt("Enter Quantity", crop.quantity);
+
+        if (name && season && quantity) {
+            crop.name = name;
+            crop.season = season;
+            crop.quantity = quantity;
+
+            saveCrops(crops);
+            showCrops();
+        }
+    }
+
+</script>
+
+</body>
+</html>

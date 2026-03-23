@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Crop Management System</title>
+  <style>
+    :root{
+      --teal:#0ea69b;
+      --teal-dark:#0b8775;
+      --muted:#6b6b6b;
+      --card-bg:#ffffff;
+      --page-bg:#f7f9f8;
+      --max-width:1100px;
+      --radius:6px;
+      --shadow: 0 8px 18px rgba(15,15,15,0.07);
+      --shadow-soft: 0 4px 10px rgba(15,15,15,0.04);
+      font-family: "Helvetica Neue", Arial, sans-serif;
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      background:var(--page-bg);
+      color:#1a1a1a;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.45;
+    }
+
+    /* Top bar / header */
+    .topbar{
+      background:linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.18));
+      padding:18px 0;
+      box-shadow: 0 2px 0 rgba(255,255,255,0.03) inset;
+    }
+    .container{
+      width:calc(100% - 40px);
+      max-width:var(--max-width);
+      margin:0 auto;
+    }
+
+    header.header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      background:transparent;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+    .logo{
+      background:var(--teal);
+      color:white;
+      font-weight:700;
+      padding:14px 18px;
+      border-radius:4px;
+      letter-spacing:1px;
+      box-shadow: var(--shadow-soft);
+      font-size:20px;
+    }
+
+    nav.site-nav{
+      display:flex;
+      gap:18px;
+      align-items:center;
+      margin-left:8px;
+      flex:1;
+      justify-content:center;
+    }
+    nav.site-nav a{
+      color:white;
+      color:rgba(255,255,255,0.93);
+      text-decoration:none;
+      font-weight:600;
+      padding:6px 8px;
+      font-size:14px;
+      opacity:0.95;
+    }
+    .cart{
+      background:var(--teal);
+      color:white;
+      padding:9px 14px;
+      border-radius:24px;
+      font-weight:700;
+      min-width:92px;
+      text-align:center;
+      box-shadow:var(--shadow-soft);
+    }
+
+    /* Main content area */
+    main{
+      margin-top:28px;
+      padding-bottom:50px;
+    }
+
+    /* three cards row */
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:28px;
+      margin-top:26px;
+      align-items:start;
+    }
+
+    @media (max-width:980px){
+      .cards{ grid-template-columns: repeat(2, 1fr); }
+      nav.site-nav{ display:none; } /* simplified for small screens */
+    }
+    @media (max-width:640px){
+      .cards{ grid-template-columns: 1fr; gap:18px; }
+      header.header{ flex-direction:column; align-items:flex-start; gap:14px; }
+      .brand{ width:100%; justify-content:space-between; }
+    }
+
+    .card{
+      background:var(--card-bg);
+      border-radius:10px;
+      padding:18px;
+      box-shadow: var(--shadow);
+      text-align:center;
+    }
+    .card .image{
+      display:block;
+      width:100%;
+      height:170px;
+      overflow:hidden;
+      border-radius:6px;
+      margin-bottom:14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05) inset;
+    }
+    .card .image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .card h3{
+      color:var(--teal-dark);
+      font-size:20px;
+      margin:6px 0 8px;
+      line-height:1.2;
+    }
+    .meta{
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:14px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:10px 18px;
+      background:var(--teal);
+      color:white;
+      border-radius:6px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow: 0 6px 12px rgba(14,166,155,0.12);
+    }
+    .btn:active{ transform:translateY(1px); }
+    .card small{ display:block; margin-top:8px; color:var(--muted); }
+
+    /* page wrapper styling for visual spacing */
+    .hero-spacer{ height:22px; }
+    .page-inner{
+      background:linear-gradient(#ffffff, #fbfdfc);
+      padding:28px;
+      margin-top:14px;
+      border-radius:10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <header class="header" role="banner">
+        <div class="brand">
+          <div class="logo" aria-hidden="true">Crop Management System</div>
+          <a href="home.html"class="btn">Home</a>
+          <a href="farmer's kit.html"class="btn">Farmer's kit</a>
+          <a href="farmer market.html"class="btn">Farmer's market</a>
+          <a href="contact.html"class="btn">Contact</a>
+         </div>
+
+        <nav class="site-nav" role="navigation" aria-label="Main navigation">
+   
+        </nav>
+
+        <div class="cart" aria-label="Cart (0)">CART (0)</div>
+      </header>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="page-inner">
+      <div class="hero-spacer"></div>
+
+      <!-- Cards row -->
+      <section class="cards" aria-label="Latest posts">
+        <!-- Card 1 -->
+        <article class="card">
+          <a class="image" href="#" aria-hidden="true">
+            <img src="httpsimages.unsplash.comphoto-1501004318641-b39e6451bec6q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder.jpg" alt="Group of farmers looking at a phone in the field">
+          </a>
+          <h3>A Price Stabilisation Fund to help farmers in distress</h3>
+          <div class="meta">Published on - 05-NOV-2025</div>
+          <details id="desc1">
+            <summary>View more</summary>
+            <p>
+                The Price Stabilisation Fund is introduced to protect farmers from sudden market price drops.
+                It helps farmers maintain stable income during financial distress by supporting them through
+                subsidies and government compensation.It includes various aspects such as procurement, buffer stock,farmer support,etc.
+            </p>
+        </details>
+    </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card">
+          <a class="image" href="#" aria-hidden="true">
+            <img src="httpsimages.unsplash.comphoto-1599058917216-a3b1d6e39e29q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder.jpg" alt="Farmer looking at crop">
+            </a>
+          <h3>An IT Revolution in Farming</h3>
+          <div class="meta">Published on - 06-NOV-2025</div>
+          <details id="desc2">
+            <summary>View more</summary>
+            <p>
+                Technology is transforming farming through mobile apps, GPS-based crop monitoring,
+                weather forecasting tools, and smart irrigation systems. These innovations help farmers
+                increase productivity and make informed decisions.Uses data and tech to apply the right input at the right place and time.
+                GPS based mapping
+                Soil testing sensors
+                Variable rate fertization
+                Reduces cost & increases yield
+            </p>
+        </details>
+    </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card">
+          <a class="image" href="#" aria-hidden="true">
+            <img src="httpsimages.unsplash.comphoto-1490818387583-1baba5e638afq=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder.jpeg" alt="Hand planting a seedling in soil">
+          </a>
+          <h3>Check soil health before use of fertilisers</h3>
+          <div class="meta">Published on - 07-NOV-2025</div>
+         <details id="desc3">
+            <summary>View more</summary>
+            <p>
+                Soil health testing helps farmers understand nutrient levels, pH value, and fertility.
+                This ensures the right amount of fertiliser is used, improving crop yield and
+                preventing soil damage caused by overuse of chemicals.The major types of soil used in farming are Alluvial soil(wheat, rice,sugarcane),Black soil( cooton, groundnuts),Red soil(millets,pulses,potato)
+            </p>
+        </details>
+    </div>
+        </article>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

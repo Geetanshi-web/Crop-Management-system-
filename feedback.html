@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Last Feedback — Crop Management System</title>
+  <style>
+    :root{--bg:#f6f8fb;--card:#ffffff;--muted:#6b7280;--accent:#047857;--danger:#dc2626}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); margin:0; padding:28px}
+    .container{max-width:900px;margin:0 auto}
+    h1{font-size:20px;margin:0 0 14px}
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 4px 14px rgba(16,24,40,0.06)}
+    .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .sub{color:var(--muted);font-size:13px}
+    .feedback-list{display:grid;grid-template-columns:1fr;gap:12px}
+    .item{display:flex;gap:12px;padding:12px;border-radius:10px;border:1px solid #eef2f7;align-items:flex-start}
+    .avatar{width:52px;height:52px;border-radius:10px;background:linear-gradient(135deg,#10b98133,#06b6d433);display:flex;align-items:center;justify-content:center;font-weight:700;color:#064e3b}
+    .meta{flex:1}
+    .meta-row{display:flex;justify-content:space-between;align-items:center}
+    .name{font-weight:600}
+    .date{font-size:12px;color:var(--muted)}
+    .rating{font-size:14px;color:#f59e0b}
+    .message{margin-top:8px;color:#111827}
+    .actions{display:flex;gap:8px;margin-top:10px}
+    button{border:0;padding:8px 10px;border-radius:8px;font-weight:600;cursor:pointer}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-outline{background:transparent;border:1px solid #e6eef0;color:var(--muted)}
+    .btn-danger{background:var(--danger);color:white}
+    .highlight{border-left:4px solid var(--accent);padding-left:10px}
+    .empty{padding:18px;text-align:center;color:var(--muted)}
+    @media (min-width:700px){.feedback-list{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Last Feedback — Crop Management System</h1>
+
+    <div class="card" aria-labelledby="last-feedback-heading">
+      <div class="header">
+        <div>
+          <div id="last-feedback-heading" style="font-weight:700">Most recent feedback</div>
+          <div class="sub">Shows the latest feedback entry from farmers, buyers or agronomists.</div>
+        </div>
+        <div class="sub" id="updatedAt">Updated: —</div>
+      </div>
+
+      <div id="feedbackWrapper">
+        <div class="feedback-list" id="feedbackList">
+          <!-- Feedback items rendered here -->
+        </div>
+        <div id="emptyState" class="empty" style="display:none">No feedback yet.</div>
+      </div>
+
+    </div>
+
+    <div style="height:14px"></div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <div style="font-weight:700">Add test feedback (demo)</div>
+        <div class="sub">This small form adds sample feedback to the list (stored locally).</div>
+      </div>
+      <form id="demoForm" style="margin-top:12px;display:grid;gap:8px;grid-template-columns:1fr 90px 90px;align-items:center">
+        <input id="demoName" placeholder="Name (eg. Ram)" required />
+        <select id="demoRating">
+          <option value="5">5 — Excellent</option>
+          <option value="4">4 — Good</option>
+          <option value="3">3 — Neutral</option>
+          <option value="2">2 — Poor</option>
+          <option value="1">1 — Bad</option>
+        </select>
+        <button class="btn-primary" type="submit">Add</button>
+        <textarea id="demoMsg" placeholder="Feedback message" style="grid-column:1 / -1;min-height:64px;padding:10px;border-radius:8px;border:1px solid #e6eef0"></textarea>
+      </form>
+    </div>
+
+  </div>
+
+  <script>
+    // Simple demo data and rendering for "last feedback" view.
+    const STORAGE_KEY = 'cms_last_feedbacks_v1';
+
+    const sample = [
+      {id:1,name:'Suresh Patel',role:'Farmer',date:'2025-11-24T09:32:00',rating:5,message:'Crop monitoring is useful. Scheduler reminders helped reduce irrigation misses.'},
+      {id:2,name:'Anita Verma',role:'Buyer',date:'2025-11-20T15:10:00',rating:4,message:'Good produce; consider adding a quality grading photo attachment.'}
+    ];
+
+    function loadFeedbacks(){
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return sample.slice();
+      try{ return JSON.parse(raw);}catch(e){return sample.slice();}
+    }
+
+    function saveFeedbacks(list){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function timeAgo(iso){
+      const d = new Date(iso); const now = new Date();
+      const diff = Math.floor((now - d)/1000);
+      if(diff < 60) return diff + 's ago';
+      if(diff < 3600) return Math.floor(diff/60) + 'm ago';
+      if(diff < 86400) return Math.floor(diff/3600) + 'h ago';
+      return d.toLocaleDateString();
+    }
+
+    function render(){
+      const list = loadFeedbacks();
+      const wrapper = document.getElementById('feedbackList');
+      const empty = document.getElementById('emptyState');
+      wrapper.innerHTML = '';
+      if(!list || list.length === 0){ empty.style.display='block'; document.getElementById('updatedAt').textContent = 'Updated: —'; return; }
+      empty.style.display='none';
+      // Sort by date desc
+      list.sort((a,b)=> new Date(b.date) - new Date(a.date));
+      document.getElementById('updatedAt').textContent = 'Updated: ' + new Date(list[0].date).toLocaleString();
+
+      // Show only latest 5, with the top one highlighted
+      const slice = list.slice(0,5);
+      slice.forEach((fb, idx)=>{
+        const div = document.createElement('div');
+        div.className = 'item' + (idx===0? ' highlight':'');
+
+        const avatar = document.createElement('div'); avatar.className='avatar';
+        avatar.textContent = fb.name.split(' ').map(s=>s[0]).slice(0,2).join('');
+
+        const meta = document.createElement('div'); meta.className='meta';
+        const row = document.createElement('div'); row.className='meta-row';
+        const left = document.createElement('div');
+        const name = document.createElement('div'); name.className='name'; name.textContent = fb.name + (fb.role? ' · '+fb.role : '');
+        const date = document.createElement('div'); date.className='date'; date.textContent = timeAgo(fb.date) + ' • ' + new Date(fb.date).toLocaleString();
+        left.appendChild(name); left.appendChild(date);
+        const rating = document.createElement('div'); rating.className='rating'; rating.innerHTML = '★'.repeat(fb.rating) + '<span style="color:#e6e6e6">' + '★'.repeat(5-fb.rating) + '</span>';
+        row.appendChild(left); row.appendChild(rating);
+
+        const msg = document.createElement('div'); msg.className='message'; msg.textContent = fb.message;
+
+        const actions = document.createElement('div'); actions.className='actions';
+        const markBtn = document.createElement('button'); markBtn.className='btn-outline'; markBtn.textContent='Mark read';
+        markBtn.onclick = ()=>{
+          markAsRead(fb.id);
+        };
+        const replyBtn = document.createElement('button'); replyBtn.className='btn-primary'; replyBtn.textContent='Reply';
+        replyBtn.onclick = ()=>{
+          const reply = prompt('Reply to '+fb.name+':');
+          if(reply) alert('Reply saved (demo): "'+reply+'"');
+        };
+        const delBtn = document.createElement('button'); delBtn.className='btn-danger'; delBtn.textContent='Delete';
+        delBtn.onclick = ()=>{ if(confirm('Delete this feedback?')) deleteFeedback(fb.id); };
+
+        actions.appendChild(markBtn); actions.appendChild(replyBtn); actions.appendChild(delBtn);
+
+        meta.appendChild(row); meta.appendChild(msg); meta.appendChild(actions);
+
+        div.appendChild(avatar); div.appendChild(meta);
+        wrapper.appendChild(div);
+      });
+    }
+
+    function markAsRead(id){
+      let list = loadFeedbacks();
+      list = list.map(f=> f.id===id? {...f, read:true} : f);
+      saveFeedbacks(list);
+      render();
+      alert('Marked as read (demo)');
+    }
+
+    function deleteFeedback(id){
+      let list = loadFeedbacks();
+      list = list.filter(f=> f.id!==id);
+      saveFeedbacks(list);
+      render();
+    }
+
+    document.getElementById('demoForm').addEventListener('submit', (e)=>{
+      e.preventDefault();
+      const name = document.getElementById('demoName').value.trim() || 'Anonymous';
+      const rating = parseInt(document.getElementById('demoRating').value,10)||5;
+      const message = document.getElementById('demoMsg').value.trim() || 'No message provided.';
+      const list = loadFeedbacks();
+      const id = list.length ? Math.max(...list.map(x=>x.id))+1 : 1;
+      list.push({id, name, role:'Farmer', date: new Date().toISOString(), rating, message});
+      saveFeedbacks(list);
+      document.getElementById('demoForm').reset();
+      render();
+    });
+
+    // Initial render
+    render();
+  </script>
+</body>
+</html>
